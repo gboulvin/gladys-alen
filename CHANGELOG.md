@@ -17,6 +17,10 @@ the notes of the version's GitHub Release.
 - Scene triggers _Air quality is poor_ and _Purifier unreachable_, scene actions _Set a purifier_ and _Refresh the purifiers_, and the _Alen purifiers_ dashboard widget.
 - "Test the connection" action, and English, French, German and Spanish texts and documentation.
 
+### Fixed
+
+- Manifest: the _Access ID_ and _Device ids_ fields use the `string` type, as the store requires (`text` is not an allowed type).
+
 ### Removed
 
 - The demo devices, weather example and sample scene entries of the template.
