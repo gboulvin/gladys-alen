@@ -44,7 +44,7 @@
     },
     {
       "key": "access_id",
-      "type": "text",
+      "type": "string",
       "label": {
         "en": "Access ID",
         "fr": "Access ID",
@@ -140,7 +140,7 @@
     },
     {
       "key": "device_ids",
-      "type": "text",
+      "type": "string",
       "label": {
         "en": "Device ids",
         "fr": "Identifiants des appareils",
