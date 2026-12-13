@@ -3,177 +3,468 @@
   "type": "device",
   "name": "Alen",
   "description": {
-    "en": "Purificateurs Alen",
-    "fr": "Intégration Alen pour Gladys Assistant.",
-    "de": "Alen-Integration für Gladys Assistant.",
-    "es": "Integración de Alen para Gladys Assistant."
+    "en": "Control and monitor your Alen air purifiers through the cloud",
+    "fr": "Pilotez et surveillez vos purificateurs d'air Alen via le cloud",
+    "de": "Alen-Luftreiniger über die Cloud steuern und überwachen",
+    "es": "Controla y supervisa tus purificadores de aire Alen desde la nube"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-alen:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-alen/main/cover.png",
   "categories": ["environment"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Alen purifiers run on the Tuya cloud. Create a free Tuya IoT project, link your Alen app account to it, then enter the project keys and the device ids below.",
+        "fr": "Les purificateurs Alen utilisent le cloud Tuya. Créez un projet Tuya IoT gratuit, liez-y votre compte de l'application Alen, puis saisissez les clés du projet et les identifiants des appareils.",
+        "de": "Alen-Luftreiniger nutzen die Tuya-Cloud. Erstellen Sie ein kostenloses Tuya-IoT-Projekt, verknüpfen Sie Ihr Alen-Konto und tragen Sie unten Projektschlüssel und Geräte-IDs ein.",
+        "es": "Los purificadores Alen usan la nube de Tuya. Crea un proyecto Tuya IoT gratuito, vincula tu cuenta de la app Alen e introduce abajo las claves del proyecto y los identificadores."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://developer.tuya.com/en/docs/iot/device-control-best-practice?id=Kb0o2xhlkxbet",
+          "label": {
+            "en": "Tuya IoT documentation",
+            "fr": "Documentation Tuya IoT",
+            "de": "Tuya-IoT-Dokumentation",
+            "es": "Documentación de Tuya IoT"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "access_id",
+      "type": "text",
+      "label": {
+        "en": "Access ID",
+        "fr": "Access ID",
+        "de": "Access ID",
+        "es": "Access ID"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "Access ID / Client ID of your Tuya IoT project.",
+        "fr": "Access ID / Client ID de votre projet Tuya IoT.",
+        "de": "Access ID / Client ID Ihres Tuya-IoT-Projekts.",
+        "es": "Access ID / Client ID de tu proyecto Tuya IoT."
+      },
+      "placeholder": {
+        "en": "e.g. a1b2c3d4e5f6g7h8",
+        "fr": "ex. a1b2c3d4e5f6g7h8",
+        "de": "z. B. a1b2c3d4e5f6g7h8",
+        "es": "p. ej. a1b2c3d4e5f6g7h8"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "access_secret",
+      "type": "secret",
+      "label": {
+        "en": "Access Secret",
+        "fr": "Access Secret",
+        "de": "Access Secret",
+        "es": "Access Secret"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "description": {
+        "en": "Access Secret / Client Secret of the same project.",
+        "fr": "Access Secret / Client Secret du même projet.",
+        "de": "Access Secret / Client Secret desselben Projekts.",
+        "es": "Access Secret / Client Secret del mismo proyecto."
+      },
+      "required": true
     },
     {
-      "key": "unit",
+      "key": "region",
       "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
+      "label": {
+        "en": "Data center",
+        "fr": "Centre de données",
+        "de": "Rechenzentrum",
+        "es": "Centro de datos"
+      },
+      "description": {
+        "en": "The Tuya data center of your project.",
+        "fr": "Le centre de données Tuya de votre projet.",
+        "de": "Das Tuya-Rechenzentrum Ihres Projekts.",
+        "es": "El centro de datos de Tuya de tu proyecto."
+      },
+      "required": true,
+      "default": "eu",
       "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
+        {
+          "value": "eu",
+          "label": {
+            "en": "Europe",
+            "fr": "Europe",
+            "de": "Europa",
+            "es": "Europa"
+          }
+        },
+        {
+          "value": "us",
+          "label": {
+            "en": "United States",
+            "fr": "États-Unis",
+            "de": "USA",
+            "es": "Estados Unidos"
+          }
+        },
+        {
+          "value": "cn",
+          "label": {
+            "en": "China",
+            "fr": "Chine",
+            "de": "China",
+            "es": "China"
+          }
+        },
+        {
+          "value": "in",
+          "label": {
+            "en": "India",
+            "fr": "Inde",
+            "de": "Indien",
+            "es": "India"
+          }
+        }
       ]
+    },
+    {
+      "key": "device_ids",
+      "type": "text",
+      "label": {
+        "en": "Device ids",
+        "fr": "Identifiants des appareils",
+        "de": "Geräte-IDs",
+        "es": "Identificadores de dispositivos"
+      },
+      "description": {
+        "en": "Tuya device ids of your purifiers, separated by commas.",
+        "fr": "Identifiants Tuya de vos purificateurs, séparés par des virgules.",
+        "de": "Tuya-Geräte-IDs Ihrer Luftreiniger, durch Kommas getrennt.",
+        "es": "Identificadores Tuya de tus purificadores, separados por comas."
+      },
+      "placeholder": {
+        "en": "e.g. bf1234abcd5678efgh",
+        "fr": "ex. bf1234abcd5678efgh",
+        "de": "z. B. bf1234abcd5678efgh",
+        "es": "p. ej. bf1234abcd5678efgh"
+      },
+      "required": false
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often purifiers are read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture des purificateurs, en secondes (une minute minimum).",
+        "de": "Wie oft die Luftreiniger gelesen werden, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de los purificadores, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
       "min": 60,
       "max": 3600
+    },
+    {
+      "key": "pm25_threshold",
+      "type": "number",
+      "label": {
+        "en": "Poor air threshold (PM2.5)",
+        "fr": "Seuil d'air dégradé (PM2.5)",
+        "de": "Schwelle für schlechte Luft (PM2.5)",
+        "es": "Umbral de aire deficiente (PM2.5)"
+      },
+      "description": {
+        "en": "PM2.5 level in µg/m³ above which the \"Air quality is poor\" scene trigger fires.",
+        "fr": "Niveau de PM2.5 en µg/m³ au-delà duquel le déclencheur « Qualité de l'air dégradée » se produit.",
+        "de": "PM2.5-Wert in µg/m³, ab dem der Szenen-Auslöser „Luftqualität schlecht“ ausgelöst wird.",
+        "es": "Nivel de PM2.5 en µg/m³ a partir del cual se activa el disparador «Calidad del aire deficiente»."
+      },
+      "required": false,
+      "default": 35,
+      "min": 1,
+      "max": 500
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "air_quality_poor",
+      "label": {
+        "en": "Air quality is poor",
+        "fr": "Qualité de l'air dégradée",
+        "de": "Luftqualität schlecht",
+        "es": "Calidad del aire deficiente"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The PM2.5 of a purifier went above the configured threshold.",
+        "fr": "Le PM2.5 d'un purificateur a dépassé le seuil configuré.",
+        "de": "Der PM2.5-Wert eines Luftreinigers hat den Schwellenwert überschritten.",
+        "es": "El PM2.5 de un purificador superó el umbral configurado."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Purifier",
+            "fr": "Purificateur",
+            "de": "Luftreiniger",
+            "es": "Purificador"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
-          "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "key": "pm25",
+          "type": "number",
+          "label": {
+            "en": "PM2.5 (µg/m³)",
+            "fr": "PM2.5 (µg/m³)",
+            "de": "PM2.5 (µg/m³)",
+            "es": "PM2.5 (µg/m³)"
+          }
         }
       ]
-    }
-  ],
-  "scene_actions": [
+    },
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "purifier_unreachable",
+      "label": {
+        "en": "Purifier unreachable",
+        "fr": "Purificateur injoignable",
+        "de": "Luftreiniger nicht erreichbar",
+        "es": "Purificador inalcanzable"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "A purifier stopped answering the cloud.",
+        "fr": "Un purificateur ne répond plus au cloud.",
+        "de": "Ein Luftreiniger antwortet der Cloud nicht mehr.",
+        "es": "Un purificador dejó de responder a la nube."
+      },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Purifier",
+            "fr": "Purificateur",
+            "de": "Luftreiniger",
+            "es": "Purificador"
+          }
+        }
+      ],
+      "variables": []
+    }
+  ],
+  "scene_actions": [
+    {
+      "key": "set_purifier",
+      "label": {
+        "en": "Set a purifier",
+        "fr": "Régler un purificateur",
+        "de": "Luftreiniger einstellen",
+        "es": "Ajustar un purificador"
+      },
+      "description": {
+        "en": "Turn a purifier on or off and choose its fan speed.",
+        "fr": "Allume ou éteint un purificateur et choisit la vitesse du ventilateur.",
+        "de": "Schaltet einen Luftreiniger ein oder aus und wählt die Lüfterstufe.",
+        "es": "Enciende o apaga un purificador y elige la velocidad del ventilador."
+      },
+      "timeout_seconds": 20,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Purifier",
+            "fr": "Purificateur",
+            "de": "Luftreiniger",
+            "es": "Purificador"
+          },
           "required": true
+        },
+        {
+          "key": "power",
+          "type": "select",
+          "label": {
+            "en": "Power",
+            "fr": "Alimentation",
+            "de": "Strom",
+            "es": "Encendido"
+          },
+          "required": false,
+          "default": "keep",
+          "options": [
+            {
+              "value": "keep",
+              "label": {
+                "en": "Keep as is",
+                "fr": "Ne pas changer",
+                "de": "Unverändert",
+                "es": "No cambiar"
+              }
+            },
+            {
+              "value": "on",
+              "label": {
+                "en": "On",
+                "fr": "Allumé",
+                "de": "An",
+                "es": "Encendido"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Off",
+                "fr": "Éteint",
+                "de": "Aus",
+                "es": "Apagado"
+              }
+            }
+          ]
+        },
+        {
+          "key": "speed",
+          "type": "select",
+          "label": {
+            "en": "Fan speed",
+            "fr": "Vitesse du ventilateur",
+            "de": "Lüfterstufe",
+            "es": "Velocidad del ventilador"
+          },
+          "required": false,
+          "default": "keep",
+          "options": [
+            {
+              "value": "keep",
+              "label": {
+                "en": "Keep as is",
+                "fr": "Ne pas changer",
+                "de": "Unverändert",
+                "es": "No cambiar"
+              }
+            },
+            {
+              "value": "low",
+              "label": {
+                "en": "Low",
+                "fr": "Basse",
+                "de": "Niedrig",
+                "es": "Baja"
+              }
+            },
+            {
+              "value": "mid",
+              "label": {
+                "en": "Medium",
+                "fr": "Moyenne",
+                "de": "Mittel",
+                "es": "Media"
+              }
+            },
+            {
+              "value": "high",
+              "label": {
+                "en": "High",
+                "fr": "Haute",
+                "de": "Hoch",
+                "es": "Alta"
+              }
+            }
+          ]
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "applied",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Applied",
+            "fr": "Appliqué",
+            "de": "Angewendet",
+            "es": "Aplicado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_purifiers",
+      "label": {
+        "en": "Refresh the purifiers",
+        "fr": "Actualiser les purificateurs",
+        "de": "Luftreiniger aktualisieren",
+        "es": "Actualizar los purificadores"
+      },
+      "description": {
+        "en": "Read the state of every purifier from the cloud now.",
+        "fr": "Lit maintenant l'état de chaque purificateur depuis le cloud.",
+        "de": "Liest den Zustand aller Luftreiniger jetzt aus der Cloud.",
+        "es": "Lee ahora el estado de cada purificador desde la nube."
+      },
+      "timeout_seconds": 30,
+      "outputs": [
+        {
+          "key": "refreshed",
+          "type": "number",
+          "label": {
+            "en": "Purifiers read",
+            "fr": "Purificateurs lus",
+            "de": "Gelesene Luftreiniger",
+            "es": "Purificadores leídos"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "purifier_status",
+      "label": {
+        "en": "Alen purifiers",
+        "fr": "Purificateurs Alen",
+        "de": "Alen-Luftreiniger",
+        "es": "Purificadores Alen"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "PM2.5, power and connection of your purifiers, with a refresh button.",
+        "fr": "PM2.5, alimentation et connexion de vos purificateurs, avec un bouton d'actualisation.",
+        "de": "PM2.5, Strom und Verbindung Ihrer Luftreiniger mit Aktualisieren-Schaltfläche.",
+        "es": "PM2.5, encendido y conexión de tus purificadores, con botón de actualizar."
+      },
+      "icon": "wind",
+      "action_timeout_seconds": 30
     }
   ]
 }
