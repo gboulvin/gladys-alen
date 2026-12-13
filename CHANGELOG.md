@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-13
+
 ### Added
 
 - First version of the Alen integration, created from the Gladys JavaScript template.
@@ -25,4 +27,5 @@ the notes of the version's GitHub Release.
 
 - The demo devices, weather example and sample scene entries of the template.
 
-[Unreleased]: https://github.com/gboulvin/gladys-alen/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-alen/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-alen/releases/tag/v1.1.0
