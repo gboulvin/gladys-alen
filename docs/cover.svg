@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f4c5c"/>
+      <stop offset="1" stop-color="#1b8a9a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <!-- purifier tower -->
+  <rect x="520" y="90" width="150" height="330" rx="28" fill="#f4f8fa"/>
+  <rect x="540" y="115" width="110" height="170" rx="14" fill="#cfe6ec"/>
+  <g stroke="#1b8a9a" stroke-width="6" stroke-linecap="round">
+    <line x1="558" y1="140" x2="632" y2="140"/><line x1="558" y1="165" x2="632" y2="165"/>
+    <line x1="558" y1="190" x2="632" y2="190"/><line x1="558" y1="215" x2="632" y2="215"/>
+    <line x1="558" y1="240" x2="632" y2="240"/><line x1="558" y1="265" x2="632" y2="265"/>
+  </g>
+  <circle cx="595" cy="350" r="24" fill="#1b8a9a"/>
+  <circle cx="595" cy="350" r="9" fill="#f4f8fa"/>
+  <!-- air flow -->
+  <g fill="none" stroke="#bfeaf0" stroke-width="8" stroke-linecap="round" opacity="0.85">
+    <path d="M490 170 C440 150 400 190 350 170"/>
+    <path d="M490 230 C430 210 390 260 320 235"/>
+    <path d="M490 295 C440 280 400 320 340 300"/>
+  </g>
+  <g fill="#bfeaf0" opacity="0.7">
+    <circle cx="310" cy="175" r="7"/><circle cx="285" cy="240" r="5"/><circle cx="305" cy="305" r="6"/>
+  </g>
+  <text x="60" y="290" font-family="DejaVu Sans, Arial, sans-serif" font-size="120" font-weight="700" fill="#ffffff">Alen</text>
+  <text x="64" y="345" font-family="DejaVu Sans, Arial, sans-serif" font-size="32" fill="#d9f2f6">Air purifiers</text>
+</svg>
